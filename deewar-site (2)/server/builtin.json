@@ -1,0 +1,86 @@
+[
+ {
+  "id": "bm",
+  "name": "UV Bookmatch Series",
+  "fam": "UV Sheets & Film",
+  "core": true
+ },
+ {
+  "id": "g4",
+  "name": "4 G Deewar",
+  "fam": "PVC Panels",
+  "core": true
+ },
+ {
+  "id": "2g",
+  "name": "2 G Deewar",
+  "fam": "PVC Panels",
+  "core": false
+ },
+ {
+  "id": "hot",
+  "name": "Hot Stamping",
+  "fam": "PVC Panels",
+  "core": false
+ },
+ {
+  "id": "pvc2",
+  "name": "PLD PVC Panel",
+  "fam": "PVC Panels",
+  "core": false
+ },
+ {
+  "id": "round",
+  "name": "Round Series",
+  "fam": "PVC Panels",
+  "core": true
+ },
+ {
+  "id": "s9",
+  "name": "9 Step Fluted",
+  "fam": "Fluted Panels",
+  "core": false
+ },
+ {
+  "id": "s9gl",
+  "name": "9 Step Golden Line",
+  "fam": "Fluted Panels",
+  "core": true
+ },
+ {
+  "id": "s3",
+  "name": "3 Step Fluted GL",
+  "fam": "Fluted Panels",
+  "core": false
+ },
+ {
+  "id": "s12",
+  "name": "12 Step Fluted",
+  "fam": "Fluted Panels",
+  "core": false
+ },
+ {
+  "id": "film",
+  "name": "12 Inch Film PLD",
+  "fam": "UV Sheets & Film",
+  "core": true
+ },
+ {
+  "id": "wpc23",
+  "name": "23mm WPC Louver",
+  "fam": "WPC Louvers",
+  "core": true
+ },
+ {
+  "id": "char",
+  "name": "12 Inch Charcoal Louver",
+  "fam": "WPC Louvers",
+  "core": false
+ },
+ {
+  "id": "d7",
+  "name": "7D Fluted Louver",
+  "fam": "WPC Louvers",
+  "core": true
+ }
+]

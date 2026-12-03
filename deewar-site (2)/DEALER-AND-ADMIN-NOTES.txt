@@ -1,0 +1,65 @@
+DEEWAR PARTNER PORTAL - NOTES FOR ADMIN AND DEALERS
+===================================================
+
+ONE SIGN-IN PAGE FOR EVERYONE
+  https://YOUR-DOMAIN/login        (the Login button on the website opens it too)
+  - Dealer tab: username + password
+  - Admin tab:  password only
+
+ADMIN LOGIN
+  Address:   /login  ->  Admin tab
+  Password:  the ADMIN_PASSWORD you set when you started the server.
+             (START-WINDOWS.bat asks for it. On a host, add it as an environment variable named ADMIN_PASSWORD.)
+  There is no preset password. Nothing works until you set one (minimum 8 characters).
+  To change it later: Admin > Settings > Admin password.
+  Forgot it? Change ADMIN_PASSWORD on the server only if you never changed it in Settings.
+  If you did change it in Settings and forgot it, delete "adminPasswordHash" from data/db.json
+  and restart; the ADMIN_PASSWORD from the server works again.
+
+DEALER LOGIN (the admin creates it)
+  1. Admin > Dealers > Add dealer.
+  2. Fill in the shop name, phone, email, state and city / district.
+     Customers who choose that city or state on the website are sent to this dealer.
+  3. Type a username (letters, numbers, dot, dash) and a password (6+ characters).
+  4. Press Create dealer. A box shows the login details. Press Copy and send them to the dealer.
+  5. The dealer opens /login, Dealer tab, and signs in.
+  Dealers should change the password on first sign-in: My account > Change password.
+  Forgot their password? Admin > Dealers > key icon > set a new one.
+  Stop a dealer without deleting them: Admin > Dealers > cross icon (switch off).
+
+HOW A DEALER UPLOADS A CATALOGUE
+  1. Sign in and open "My catalogues".
+  2. Press "New catalogue", type a name, choose the family, press Create.
+  3. Press "Upload designs" and choose the images (up to 40 at a time).
+     Name each file with the design code, for example AB 101.jpg. The file name is the code
+     customers see. Use JPG, PNG or WebP, up to 8 MB each, same shape for every image.
+  4. The catalogue shows "In review". Nothing is public yet.
+  5. The admin opens Catalogues > Awaiting approval, checks the designs and presses Approve.
+     It is then Live on the website straight away.
+  6. If the admin does not approve it, the dealer sees the reason on the catalogue card, fixes
+     it and uploads again.
+  Changing a live catalogue (renaming, adding or deleting designs) sends it back to review.
+  Limits: 20 catalogues per dealer, 300 designs per catalogue.
+
+WHAT DEALERS CAN SEE AND DO
+  - Overview: new enquiries, follow-ups due today, their catalogues.
+  - Enquiries: only customers from their area or assigned to them. Call / WhatsApp buttons,
+    status (New, Called, Quoted, Closed), follow-up date and notes.
+  - My catalogues, My account, Help.
+  Dealers cannot see other dealers' customers, the admin pages, or any other dealer's catalogues.
+
+WHAT THE ADMIN CAN DO
+  - Dashboard: enquiry numbers, 14-day chart, status and type breakdown, AI usage.
+  - Enquiries: filter, assign to any dealer, follow-up dates, notes, delete, download Excel.
+  - Catalogues: approve or send back dealer catalogues, upload designs, hide original catalogues.
+  - Dealers: add, edit, reset logins, switch on/off, delete, see each dealer's activity.
+  - Activity: history of sign-ins, approvals and changes.
+  - Settings: change admin password, AI designer status, download a backup.
+
+AI ROOM DESIGNER
+  Switched on with ANTHROPIC_API_KEY. Limit: 100 AI designs per day for the whole site
+  (change with AI_DAILY_LIMIT) and 6 per visitor per hour.
+
+FILES
+  The whole project is under 100 files. Uploaded designs are saved in the data folder
+  (DATA_DIR/uploads), which is created at run time and is not part of the project files.

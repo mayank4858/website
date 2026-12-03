@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Deewar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div id="nav"></div>
+    <section id="hero">
+      <div class="tag f" style="font-size: 12px">Deewar</div>
+      <div id="car"></div>
+      <h2 id="hn" class="f"></h2>
+    </section>
+    <section id="area" class="wrap"></section>
+    <section class="stmt" id="s1" style="background: #ffd60a; color: #111">
+      <div>
+        <h2 class="f">Built<br />to last</h2>
+      </div>
+    </section>
+    <section class="stmt" id="s2" style="background: #0a7d4b; color: #fff">
+      <div>
+        <h2 class="f">Cut to<br />fit</h2>
+      </div>
+    </section>
+    <section id="shop" class="wrap rev">
+      <h3 class="f">Catalogues</h3>
+      <p style="color: var(--mut); margin-top: -8px">
+        Each catalogue is its own collection. Pick one to explore every design.
+      </p>
+      <input id="q" placeholder="Search any design code, e.g. 101, R-104, 7DF-05…" />
+      <div id="fam"></div>
+      <div id="cards"></div>
+    </section>
+    <section id="cv" class="wrap">
+      <button class="btn k" id="cvb" style="padding: 7px 16px; font-size: 13px">← All catalogues</button>
+      <h3 class="f" id="cvt" style="margin-top: 14px"></h3>
+      <input id="cvq" placeholder="Search in this catalogue…" />
+      <div id="cvg"></div>
+    </section>
+    <section id="b3">
+      <div class="wrap">
+        <h3 class="f">Build your<br />3 pack</h3>
+        <p style="max-width: 520px; color: #cbbfb2">
+          Pick any three finishes, tell us where you are, and our team sends one combined quote.
+        </p>
+        <div id="orb"></div>
+        <select id="bcs" style="max-width: 340px; margin-top: 12px"></select>
+        <div class="sh" id="sh"></div>
+        <div class="g2" style="margin-top: 20px">
+          <div><label>Name</label><input id="bn" /><label>Phone</label><input id="bp" /></div>
+          <div>
+            <label>Your area</label>
+            <div id="ba" class="sm"></div>
+          </div>
+        </div>
+        <button class="btn" id="bq">Request quote</button> <span id="bm" style="margin-left: 10px"></span>
+      </div>
+    </section>
+    <section id="room" class="wrap rev">
+      <h3 class="f">Try it in<br />your room</h3>
+      <div class="g2">
+        <div id="stage">
+          <span>Upload a room photo</span>
+          <div id="wall"></div>
+        </div>
+        <div>
+          <label>Room photo</label><input type="file" id="rf" accept="image/*" /><label>Catalogue</label
+          ><select id="rc"></select
+          ><label>Design</label
+          ><select id="rp"></select
+          ><label>Left</label><input type="range" id="x" value="10" /><label>Top</label
+          ><input type="range" id="y" value="10" /><label>Width</label
+          ><input type="range" id="w" value="50" /><label>Height</label
+          ><input type="range" id="h" value="70" /><label>3D tilt</label
+          ><input type="range" id="r" min="-45" max="45" value="0" />
+          <div id="ai-room" class="ai-room">
+            <h4>✨ Design with AI</h4>
+            <p class="sm">
+              Upload your room photo above, tell us what you want, and our AI picks the wall and the best
+              designs.
+            </p>
+            <label>Room</label>
+            <select id="ai-type">
+              <option value="">Not sure</option>
+              <option>Living room</option>
+              <option>Bedroom</option>
+              <option>Kitchen</option>
+              <option>Office</option>
+              <option>Shop / showroom</option>
+              <option>Hotel / restaurant</option>
+            </select>
+            <label>Style</label>
+            <select id="ai-style">
+              <option value="">Surprise me</option>
+              <option>Modern</option>
+              <option>Minimal</option>
+              <option>Luxury</option>
+              <option>Warm and natural</option>
+              <option>Classic</option>
+              <option>Bold and colourful</option>
+            </select>
+            <label>Anything else? (optional)</label>
+            <input
+              id="ai-notes"
+              maxlength="300"
+              placeholder="e.g. TV wall, light colours, want it to look bigger"
+            />
+            <button class="btn" id="ai-go">Design my room</button>
+            <p id="ai-msg" class="sm"></p>
+            <div id="ai-result"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="range" style="background: var(--card); padding: 60px 0 30px">
+      <div class="wrap" style="padding-bottom: 0">
+        <h3 class="f">Pick your<br />range</h3>
+        <p style="color: var(--mut)">Drag the rail to browse every finish.</p>
+      </div>
+      <div id="rail"></div>
+    </section>
+    <section id="qa" class="wrap">
+      <h3 class="f">Q&amp;A</h3>
+      <div id="qas"></div>
+    </section>
+    <section id="dl" class="wrap">
+      <h3 class="f">Dealers</h3>
+      <input id="dq" placeholder="Search by city, district or state…" />
+      <div id="dlist"></div>
+    </section>
+    <section id="join">
+      <div class="jin">
+        <h3 class="f">Join us</h3>
+        <div class="jg">
+          <div class="jf">
+            <label>Name / firm</label><input id="jn" placeholder="Your name or firm" /><label>Phone</label
+            ><input id="jp" placeholder="Phone number" /><label>City / district</label
+            ><input id="jc" placeholder="Where are you based?" /><label>Type</label
+            ><select id="jt">
+              <option>Dealer</option>
+              <option>Distributor</option>
+            </select>
+            <div class="jbt">
+              <button class="btn" id="jb">Join Deewar ✓</button><button class="btn k" id="jx">Cancel</button>
+            </div>
+            <p id="jm" class="sm" style="color: #fff; min-height: 20px"></p>
+            <div class="jad">
+              <b>Deewar</b><br /><button class="btn" id="lgb" style="padding: 8px 16px; font-size: 13px">
+                Login
+              </button>
+            </div>
+          </div>
+          <div id="jscene">
+            <div id="jbub">Join the Deewar family!</div>
+            <svg
+              id="jsv"
+              data-mood="n"
+              viewBox="-164 0 400 340"
+              role="img"
+              aria-label="Animated dealer sitting on the corner of a dashboard, following your cursor"
+            >
+              <defs>
+                <linearGradient id="jgk" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#ffe3c8" />
+                  <stop offset="1" stop-color="#eab78f" />
+                </linearGradient>
+                <linearGradient id="jgs" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#f0314b" />
+                  <stop offset="1" stop-color="#9b0722" />
+                </linearGradient>
+                <linearGradient id="jgp" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#2c4fb0" />
+                  <stop offset="1" stop-color="#14245c" />
+                </linearGradient>
+                <linearGradient id="jgd" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#4b5563" />
+                  <stop offset="1" stop-color="#111827" />
+                </linearGradient>
+                <linearGradient id="jgh" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#4a2f1f" />
+                  <stop offset="1" stop-color="#1c110a" />
+                </linearGradient>
+                <radialGradient id="jgi" cx=".35" cy=".35">
+                  <stop offset="0" stop-color="#9a6a3a" />
+                  <stop offset="1" stop-color="#2b1708" />
+                </radialGradient>
+              </defs>
+              <g>
+                <ellipse cx="36" cy="334" rx="190" ry="8" fill="#000" opacity=".3" />
+                <rect x="-154" y="214" width="380" height="114" rx="20" fill="url(#jgd)" />
+                <rect x="-154" y="214" width="380" height="5" rx="2.5" fill="#fff" opacity=".18" />
+                <rect x="-140" y="232" width="352" height="80" rx="12" fill="#0b1220" stroke="#1f2a44" />
+                <path d="M-140 252H212M-140 272H212M-140 292H212" stroke="#fff" opacity=".06" />
+                <rect
+                  class="bar"
+                  x="-128"
+                  y="252"
+                  width="32"
+                  height="50"
+                  rx="6"
+                  fill="#f5a300"
+                  style="--n: 0.45; --h: 0.85; --s: 0.2"
+                />
+                <rect
+                  class="bar"
+                  x="-84"
+                  y="252"
+                  width="32"
+                  height="50"
+                  rx="6"
+                  fill="#0a7d4b"
+                  style="--n: 0.7; --h: 1; --s: 0.15"
+                />
+                <rect
+                  class="bar"
+                  x="-40"
+                  y="252"
+                  width="32"
+                  height="50"
+                  rx="6"
+                  fill="#1d6fd8"
+                  style="--n: 0.55; --h: 0.9; --s: 0.25"
+                />
+                <rect
+                  class="bar"
+                  x="4"
+                  y="252"
+                  width="32"
+                  height="50"
+                  rx="6"
+                  fill="#7b2cbf"
+                  style="--n: 0.8; --h: 1; --s: 0.1"
+                />
+                <rect
+                  class="bar"
+                  x="48"
+                  y="252"
+                  width="32"
+                  height="50"
+                  rx="6"
+                  fill="#d90429"
+                  style="--n: 0.6; --h: 0.95; --s: 0.2"
+                />
+                <circle class="led" cx="-130" cy="243" r="5" />
+                <text x="-34" y="323" text-anchor="middle" font-size="10" fill="#94a3b8" letter-spacing="3">
+                  DEALER DASHBOARD
+                </text>
+              </g>
+              <g class="who">
+                <ellipse cx="160" cy="217" rx="56" ry="6" fill="#000" opacity=".35" />
+                <g class="lg l1">
+                  <rect x="124" y="196" width="26" height="46" rx="12" fill="url(#jgp)" />
+                  <ellipse cx="137" cy="244" rx="16" ry="8" fill="#0b0f19" />
+                  <ellipse cx="137" cy="241" rx="12" ry="3" fill="#fff" opacity=".12" />
+                </g>
+                <g class="lg l2">
+                  <rect x="170" y="196" width="26" height="46" rx="12" fill="url(#jgp)" />
+                  <ellipse cx="183" cy="244" rx="16" ry="8" fill="#0b0f19" />
+                  <ellipse cx="183" cy="241" rx="12" ry="3" fill="#fff" opacity=".12" />
+                </g>
+                <g id="jbd">
+                  <rect class="tor" x="116" y="126" width="88" height="86" rx="26" fill="url(#jgs)" />
+                  <path
+                    d="M126 146Q134 134 150 134"
+                    stroke="#fff"
+                    opacity=".22"
+                    stroke-width="4"
+                    fill="none"
+                    stroke-linecap="round"
+                  />
+                  <rect x="146" y="112" width="28" height="30" rx="11" fill="url(#jgk)" />
+                  <ellipse cx="160" cy="132" rx="20" ry="5" fill="#000" opacity=".12" />
+                  <path d="M140 126L160 150L134 142Z" fill="#fff" />
+                  <path d="M180 126L160 150L186 142Z" fill="#fff" />
+                  <rect x="170" y="156" width="22" height="14" rx="3" fill="#fff" />
+                  <text x="181" y="167" text-anchor="middle" font-size="9" font-weight="800" fill="#d90429">
+                    D
+                  </text>
+                  <g class="hd">
+                    <g id="jhk">
+                      <circle cx="116" cy="92" r="9" fill="url(#jgk)" />
+                      <circle cx="204" cy="92" r="9" fill="url(#jgk)" />
+                      <circle cx="116" cy="93" r="4" fill="#d99a72" opacity=".55" />
+                      <circle cx="204" cy="93" r="4" fill="#d99a72" opacity=".55" />
+                      <circle cx="160" cy="88" r="44" fill="url(#jgk)" />
+                      <ellipse cx="160" cy="124" rx="26" ry="5" fill="#c98962" opacity=".25" />
+                      <path d="M114 86C112 36 208 36 206 86C196 62 124 62 114 86Z" fill="url(#jgh)" />
+                      <path
+                        d="M130 58Q156 44 186 56"
+                        stroke="#6b4630"
+                        stroke-width="3"
+                        fill="none"
+                        opacity=".55"
+                        stroke-linecap="round"
+                      />
+                      <g class="eb" fill="none" stroke="#2b1b12" stroke-width="3.4" stroke-linecap="round">
+                        <path d="M134 79Q143 73 152 78" />
+                        <path d="M168 78Q177 73 186 79" />
+                      </g>
+                      <g class="e-n">
+                        <circle cx="143" cy="90" r="7.5" fill="#fff" stroke="#0002" />
+                        <g class="pp">
+                          <circle cx="143" cy="90" r="4.6" fill="url(#jgi)" />
+                          <circle cx="143" cy="90" r="2.3" fill="#0a0a0a" />
+                          <circle cx="141.6" cy="88.4" r="1.2" fill="#fff" />
+                        </g>
+                        <circle cx="177" cy="90" r="7.5" fill="#fff" stroke="#0002" />
+                        <g class="pp">
+                          <circle cx="177" cy="90" r="4.6" fill="url(#jgi)" />
+                          <circle cx="177" cy="90" r="2.3" fill="#0a0a0a" />
+                          <circle cx="175.6" cy="88.4" r="1.2" fill="#fff" />
+                        </g>
+                      </g>
+                      <g class="e-h" fill="none" stroke="#1b1b1b" stroke-width="3.4" stroke-linecap="round">
+                        <path d="M135 93Q143 80 151 93" />
+                        <path d="M169 93Q177 80 185 93" />
+                      </g>
+                      <g class="e-s">
+                        <circle cx="143" cy="92" r="7.5" fill="#fff" />
+                        <circle cx="143" cy="94" r="3.8" fill="#1b1b1b" />
+                        <circle cx="177" cy="92" r="7.5" fill="#fff" />
+                        <circle cx="177" cy="94" r="3.8" fill="#1b1b1b" />
+                        <path
+                          d="M132 82L152 75M188 82L168 75"
+                          stroke="#2b1b12"
+                          stroke-width="3.4"
+                          stroke-linecap="round"
+                          fill="none"
+                        />
+                      </g>
+                      <circle class="ch" cx="133" cy="106" r="8" fill="#ff8fa3" opacity=".75" />
+                      <circle class="ch" cx="187" cy="106" r="8" fill="#ff8fa3" opacity=".75" />
+                      <path
+                        d="M158 96Q160 103 163 99"
+                        stroke="#d9a07a"
+                        stroke-width="2"
+                        fill="none"
+                        stroke-linecap="round"
+                      />
+                      <path
+                        class="m-n"
+                        d="M148 108Q160 116 172 108"
+                        stroke="#7f1d1d"
+                        stroke-width="3.2"
+                        fill="none"
+                        stroke-linecap="round"
+                      />
+                      <g class="m-h">
+                        <path d="M140 104Q160 134 180 104Z" fill="#7f1d1d" />
+                        <path d="M150 116Q160 126 170 116Q160 112 150 116Z" fill="#ff7b8f" />
+                      </g>
+                      <path
+                        class="m-s"
+                        d="M146 120Q160 104 174 120"
+                        stroke="#7f1d1d"
+                        stroke-width="3.4"
+                        fill="none"
+                        stroke-linecap="round"
+                      />
+                      <g class="tears">
+                        <circle class="tr" cx="138" cy="101" r="3.6" />
+                        <circle class="tr t2" cx="182" cy="101" r="3.6" />
+                        <circle class="tr t3" cx="140" cy="101" r="3" />
+                        <circle class="tr t4" cx="180" cy="101" r="3" />
+                      </g>
+                    </g>
+                  </g>
+                  <g class="arm al">
+                    <rect x="104" y="142" width="20" height="62" rx="10" fill="url(#jgs)" />
+                    <circle cx="114" cy="206" r="10" fill="url(#jgk)" />
+                  </g>
+                  <g class="arm ar">
+                    <rect x="196" y="142" width="20" height="62" rx="10" fill="url(#jgs)" />
+                    <circle cx="206" cy="206" r="10" fill="url(#jgk)" />
+                  </g>
+                </g>
+              </g>
+              <rect
+                id="jhit"
+                x="100"
+                y="40"
+                width="120"
+                height="212"
+                fill="transparent"
+                style="cursor: pointer"
+              />
+              <g class="stars">
+                <g transform="translate(70,60)">
+                  <polygon
+                    class="sp"
+                    points="0,-9 2.5200000000000005,-2.5200000000000005 9,0 2.5200000000000005,2.5200000000000005 0,9 -2.5200000000000005,2.5200000000000005 -9,0 -2.5200000000000005,-2.5200000000000005"
+                    fill="#ffd60a"
+                  />
+                </g>
+                <g transform="translate(226,44)">
+                  <polygon
+                    class="sp s2"
+                    points="0,-9 2.5200000000000005,-2.5200000000000005 9,0 2.5200000000000005,2.5200000000000005 0,9 -2.5200000000000005,2.5200000000000005 -9,0 -2.5200000000000005,-2.5200000000000005"
+                    fill="#ffd60a"
+                  />
+                </g>
+                <g transform="translate(60,134)">
+                  <polygon
+                    class="sp s3"
+                    points="0,-7 1.9600000000000002,-1.9600000000000002 7,0 1.9600000000000002,1.9600000000000002 0,7 -1.9600000000000002,1.9600000000000002 -7,0 -1.9600000000000002,-1.9600000000000002"
+                    fill="#fff"
+                  />
+                </g>
+                <g transform="translate(232,122)">
+                  <polygon
+                    class="sp"
+                    points="0,-7 1.9600000000000002,-1.9600000000000002 7,0 1.9600000000000002,1.9600000000000002 0,7 -1.9600000000000002,1.9600000000000002 -7,0 -1.9600000000000002,-1.9600000000000002"
+                    fill="#fff"
+                  />
+                </g>
+                <text class="ht" x="88" y="104" font-size="20" fill="#ff4d6d">♥</text>
+                <text class="ht h2" x="224" y="98" font-size="22" fill="#ff4d6d">♥</text>
+              </g>
+            </svg>
+            <p class="sm" style="color: #ffffffcc; text-align: right; margin: 6px 0 0">
+              Move your cursor around, he’s watching 👀 Hover <b>Join</b> or <b>Cancel</b> 🙂
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="jben">
+      <div class="jin">
+        <h3 class="f">Why join<br />Deewar?</h3>
+        <p class="jl">What dealers and distributors get when they partner with us.</p>
+        <div class="bg3">
+          <div class="bc" style="--i: 0">
+            <i>🏭</i>
+            <h4>Factory-direct supply</h4>
+            <p>UV sheets, PLD film, PVC and fluted panels and WPC louvers, made at our own factory.</p>
+          </div>
+          <div class="bc" style="--i: 1">
+            <i>📍</i>
+            <h4>Local leads, sent to you</h4>
+            <p>Quote requests from customers in your city and district are routed to your nearest dealer.</p>
+          </div>
+          <div class="bc" style="--i: 2">
+            <i>📊</i>
+            <h4>Your own dealer dashboard</h4>
+            <p>Log in to track enquiries and update their status: New, Called, Quoted, Closed.</p>
+          </div>
+          <div class="bc" style="--i: 3">
+            <i>🎨</i>
+            <h4><span id="jcnt"></span> finishes to sell</h4>
+            <p>Browse <span id="jcat"></span> catalogues, from UV bookmatch to fluted golden-line panels.</p>
+          </div>
+          <div class="bc" style="--i: 4">
+            <i>🏠</i>
+            <h4>Tools that close sales</h4>
+            <p>
+              The 3-pack builder and room visualiser help customers choose faster and send the request to you.
+            </p>
+          </div>
+          <div class="bc" style="--i: 5">
+            <i>📞</i>
+            <h4>Personal follow-up</h4>
+            <p>Our team calls you after you apply and confirms supply to your area.</p>
+          </div>
+        </div>
+        <div class="jcta"><button class="btn" id="jtop">Join Deewar ↑</button></div>
+      </div>
+    </section>
+    <footer>
+      <div class="f">Deewar</div>
+      <p>Surfaces that make every wall look premium.</p>
+    </footer>
+    <div id="mv"></div>
+    <div class="ov" id="gate" style="z-index: 60">
+      <div class="bx">
+        <h3 class="f" style="font-size: 34px">Where are you from?</h3>
+        <p class="sm">We will connect you with your nearest Deewar dealer.</p>
+        <label>Country</label
+        ><select id="gc"></select
+        ><label>State / region</label
+        ><select id="gs"></select
+        ><label>City / district</label
+        ><select id="gci"></select
+        ><button class="btn" id="gok">Continue</button>
+      </div>
+    </div>
+    <div class="ov" id="ov"><div class="bx" id="bx"></div></div>
+    <script src="api/site.js"></script>
+    <script src="js/catalog-data.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/locations.js"></script>
+    <script src="js/dealers.js"></script>
+    <script src="js/enquiries.js"></script>
+    <script src="js/hero.js"></script>
+    <script src="js/shop.js"></script>
+    <script src="js/build-pack.js"></script>
+    <script src="js/room.js"></script>
+    <script src="js/ai-room.js"></script>
+    <script src="js/range.js"></script>
+    <script src="js/faq.js"></script>
+    <script src="js/join-form.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/movie.js"></script>
+    <script src="js/router.js"></script>
+    <script src="js/mascot.js"></script>
+    <script src="js/boot.js"></script>
+  </body>
+</html>
